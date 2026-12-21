@@ -1,57 +1,96 @@
-# React Native Task Manager
+# Task Manager App
 
-A simple Expo React Native task management app built with TypeScript, Expo Router, reusable components, local device storage, and a small public API seed.
+A mobile task manager built with React Native, Expo SDK 54, Expo Router and TypeScript. Users create, search, filter, complete and delete tasks. Everything is saved on the device, so the app works offline.
 
-## Setup
+## Features
 
-Install dependencies:
+- **Task list:** search by title, filter by status (all, not completed, completed), a task count, and empty states that match the current search or filter. Tasks can be completed or deleted straight from the list
+- **Quick add:** a floating "+" button on the list screen
+- **Add task:** title, description and status, with form validation
+- **Task details:** full task information, with actions to mark it completed or not completed, or to delete it
+- **Delete confirmation:** a modal before a task is removed
+- **Local persistence:** tasks are saved on the device with `expo-secure-store` and loaded again on launch
+- **Starter data:** on first launch, the app fetches sample tasks from the [JSONPlaceholder](https://jsonplaceholder.typicode.com) API, with an 8-second timeout. If the request fails, it uses bundled sample tasks instead
+- **Safe loading:** stored data is checked with type guards, and invalid entries are skipped instead of crashing the app
+- **Shared state:** a `TasksContext` keeps the list in sync across screens
+- **Atomic components:** atoms → molecules → organisms
+
+## Screens
+
+| Route | Screen |
+| --- | --- |
+| `/` | Task list with search and filters |
+| `/add-task` | Create a task |
+| `/task/[id]` | Task details and actions |
+
+## Tech stack
+
+| Area | Choice |
+| --- | --- |
+| Framework | React Native 0.81 + Expo SDK 54 |
+| UI library | React 19 (React Compiler on) |
+| Language | TypeScript |
+| Navigation | Expo Router 6 (typed routes) |
+| State | React Context |
+| Storage | `expo-secure-store` |
+| Linting | ESLint (`eslint-config-expo`) |
+
+## Project structure
+
+```
+app/
+  _layout.tsx        # Root layout and navigation
+  index.tsx          # Task list
+  add-task.tsx       # Create task form
+  task/[id].tsx      # Task details
+components/
+  atoms/             # Small shared UI pieces
+  molecules/         # TaskListItem, TaskEmptyState, ...
+  organisms/         # TaskListHeader (search + filters), DeleteTaskModal, ...
+contexts/
+  TasksContext.tsx   # Task state, persistence, first-launch seeding
+constants/           # Types, sample tasks, theme values
+hooks/               # Shared hooks
+```
+
+## Data model
+
+```ts
+type Task = {
+  id: string;
+  title: string;
+  description: string;
+  completed: boolean;
+  createdAt: string; // ISO date
+};
+```
+
+On first launch, with no saved tasks, the app requests `https://jsonplaceholder.typicode.com/todos?_limit=4`, turns the results into this shape and saves them.
+
+## Getting started
+
+Requirements: Node.js 20 or newer, and Expo Go or an Android/iOS simulator.
 
 ```bash
 npm install
-```
-
-Start the Expo app:
-
-```bash
 npx expo start
 ```
 
-Then open the project in Expo Go on a mobile device, or run it on an Android/iOS simulator from the Expo CLI menu.
+Then scan the QR code with Expo Go, or press `a` for Android or `i` for iOS.
 
-Run quality checks:
+| Script | What it does |
+| --- | --- |
+| `npm start` | Starts the Expo dev server |
+| `npm run android` | Opens the app on Android |
+| `npm run ios` | Opens the app on iOS |
+| `npm run web` | Runs the app in the browser |
+| `npm run typecheck` | Type-checks with `tsc --noEmit` |
+| `npm run lint` | Runs ESLint |
 
-```bash
-npm run typecheck
-npm run lint
-```
+## Roadmap
 
-## Implemented
-
-- Task list screen with clean UI, search, status filters, and empty states
-- Add task screen with title, description, status selection, and validation
-- Task details screen with task information and actions
-- Mark task as completed or not completed
-- Delete task with a confirmation modal
-- Local task persistence using Expo SecureStore
-- First-launch starter tasks fetched from JSONPlaceholder, with bundled fallback tasks if the API is unavailable
-- Simple Expo Router navigation between list, add, and details screens
-- Reusable components organized into atoms, molecules, and organisms
-
-## Task Data
-
-Each task contains:
-
-- `title`
-- `description`
-- `completed`
-- `createdAt`
-
-## Public API
-
-On first launch, if no local tasks exist, the app fetches starter tasks from:
-
-```text
-https://jsonplaceholder.typicode.com/todos?_limit=4
-```
-
-Those tasks are converted into the local task shape and saved on the device.
+- [ ] Edit existing tasks
+- [ ] Due dates and reminders with local notifications
+- [ ] Move storage to AsyncStorage or SQLite for larger task lists (SecureStore is meant for small secrets)
+- [ ] Unit tests for the tasks context and components
+- [ ] Screenshots and a demo build in this README
