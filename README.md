@@ -1,4 +1,4 @@
-# PRITECH React Native Task Manager
+# React Native Task Manager
 
 A simple Expo React Native task management app built with TypeScript, Expo Router, reusable components, local device storage, and a small public API seed.
 
