@@ -1,5 +1,7 @@
 # Task Manager App
 
+[![CI](https://github.com/arditvezaj/task-manager-app/actions/workflows/ci.yml/badge.svg)](https://github.com/arditvezaj/task-manager-app/actions/workflows/ci.yml)
+
 A mobile task manager built with React Native, Expo SDK 54, Expo Router and TypeScript. Users create, search, filter, complete and delete tasks. Everything is saved on the device, so the app works offline.
 
 ## Features
